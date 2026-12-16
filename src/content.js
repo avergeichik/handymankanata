@@ -16,6 +16,10 @@ export const projects = projectsFile.items ?? []
 export const reviews = reviewsFile.items ?? []
 export { site }
 
+// Sections that stay off the page, and out of the menu, until they have content.
+export const showWork = projects.length > 0
+export const showReviews = reviews.length > 0 || Boolean(site.googleReviewUrl || site.googleProfileUrl)
+
 export const BASE = import.meta.env.BASE_URL
 export const ORIGIN = 'https://handymankanata.ca'
 

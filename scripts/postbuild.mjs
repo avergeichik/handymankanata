@@ -1,7 +1,7 @@
 // After `vite build`: put 404.html where GitHub Pages looks for it, write the
 // sitemap from the pages that were actually built, and shrink any oversized
 // photos that were uploaded through the CMS.
-import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { extname, join, relative } from 'node:path'
 import sharp from 'sharp'
 
@@ -39,6 +39,20 @@ if (existsSync(images)) {
       .toBuffer()
     writeFileSync(path, output)
     console.log(`optimized ${relative(dist, path)}: ${Math.round(input.length / 1024)}k -> ${Math.round(output.length / 1024)}k`)
+  }
+}
+
+// 1200x630 JPEGs for link previews (og:image), one per photo.
+if (existsSync(images)) {
+  mkdirSync(join(dist, 'og'), { recursive: true })
+  for (const name of readdirSync(images)) {
+    if (!['.jpg', '.jpeg', '.png', '.webp'].includes(extname(name).toLowerCase())) continue
+    await sharp(join(images, name))
+      .rotate()
+      .resize(1200, 630, { fit: 'cover' })
+      .flatten({ background: '#F7F6F2' })
+      .jpeg({ quality: 82 })
+      .toFile(join(dist, 'og', name.replace(/\.\w+$/, '.jpg')))
   }
 }
 
