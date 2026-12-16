@@ -79,7 +79,7 @@ async function sendTelegram(fields, photos, env) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) throw new Error('Telegram is not configured')
 
   const lines = [
-    '<b>New service request</b>', '',
+    '<b>Заявка с handymankanata</b>', '',
     ...labels.filter(([k]) => fields[k]).map(([k, label]) => `<b>${label}:</b> ${escapeHtml(fields[k])}`),
     '', escapeHtml(fields.message),
   ]
@@ -132,8 +132,8 @@ async function sendOwnerEmail(fields, photos, env) {
     from: env.FROM_EMAIL || 'Handyman Kanata <onboarding@resend.dev>',
     to: env.OWNER_EMAIL.split(',').map((s) => s.trim()).filter(Boolean),
     reply_to: fields.email,
-    subject: `New service request — ${fields.name}${fields.service ? ` (${fields.service})` : ''}`,
-    html: `<div style="font-family:system-ui,sans-serif;color:#262A28"><h2 style="color:#344E41">New service request</h2><table>${rows}</table><p style="white-space:pre-wrap">${escapeHtml(fields.message)}</p></div>`,
+    subject: `Заявка с handymankanata — ${fields.name}${fields.service ? ` (${fields.service})` : ''}`,
+    html: `<div style="font-family:system-ui,sans-serif;color:#262A28"><h2 style="color:#344E41">Заявка с handymankanata</h2><table>${rows}</table><p style="white-space:pre-wrap">${escapeHtml(fields.message)}</p></div>`,
     attachments: photos.map(({ name, bytes }) => ({ filename: name, content: Buffer.from(bytes).toString('base64') })),
   })
 }
