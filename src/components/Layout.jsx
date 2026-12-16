@@ -88,7 +88,7 @@ function Footer() {
         <div>
           <p className="font-display text-2xl font-medium">{site.brand}</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-inverse-on-surface/75">
-            Small jobs, exceptional workmanship. An owner-operated handyman service for Kanata and West Ottawa.
+            Your trusted handyman in Kanata. Owner-operated, serving all of West Ottawa.
           </p>
         </div>
         <div>
