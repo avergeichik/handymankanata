@@ -1,0 +1,25 @@
+{
+  "published": true,
+  "order": 7,
+  "title": "Moving, Delivery & Removal",
+  "actions": [
+    "move",
+    "remove"
+  ],
+  "short": "Marketplace pickups, heavy lifting, and hauling away what you no longer want.",
+  "intro": "Found the perfect dresser across town, or have an old one that has to go? I help with the lifting, the carrying and the clearing out, with care for your floors and walls.",
+  "seoTitle": "Furniture Moving, Pickup & Small Junk Removal in Kanata",
+  "seoDescription": "Help with furniture moving, IKEA and Marketplace pickups, heavy lifting, garage cleanouts and small junk removal in Kanata, Stittsville and Ottawa.",
+  "photo": "/images/moving-delivery-removal.webp",
+  "tasks": [
+    "Furniture moving assistance",
+    "Furniture pickup and delivery",
+    "IKEA and Facebook Marketplace pickup",
+    "Heavy lifting assistance",
+    "Furniture removal",
+    "Small junk removal",
+    "Garage cleanouts",
+    "Small demolition and removal",
+    "Household item transportation"
+  ]
+}

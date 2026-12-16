@@ -1,0 +1,25 @@
+{
+  "published": true,
+  "order": 4,
+  "title": "Doors & Windows",
+  "actions": [
+    "fix"
+  ],
+  "short": "Doors that stick, handles that droop, drafts that show up every January.",
+  "intro": "A door should close with one hand and a window should keep the winter outside. I adjust, re-hang, seal and replace the hardware that stops that from happening.",
+  "seoTitle": "Door Repair & Window Adjustments in Kanata and Ottawa",
+  "seoDescription": "Sticking doors, handle and hinge replacement, weatherstripping, draft prevention, screen repair and window adjustments in Kanata and West Ottawa.",
+  "photo": "/images/doors-windows.webp",
+  "tasks": [
+    "Interior door repairs",
+    "Exterior door adjustments",
+    "Handle replacement",
+    "Hinge repairs",
+    "Sliding and closet door adjustments",
+    "Window adjustments and hardware replacement",
+    "Weatherstripping",
+    "Window and door caulking",
+    "Screen repairs",
+    "Draft prevention"
+  ]
+}

@@ -1,0 +1,15 @@
+name = "handymankanata-form"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Plain configuration only. Secrets are set with `wrangler secret put`:
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   owner notifications in Telegram
+#   RESEND_API_KEY, OWNER_EMAIL            owner notifications by email
+#   TURNSTILE_SECRET                       optional spam check
+[vars]
+ALLOWED_ORIGINS = "https://handymankanata.ca,https://avergeichik.github.io,http://localhost:5173"
+FROM_EMAIL = "Handyman Kanata <onboarding@resend.dev>"
+# Set this once handymankanata.ca is verified in Resend to switch on the
+# automatic reply to customers, e.g. "Handyman Kanata <hello@handymankanata.ca>"
+ACK_FROM_EMAIL = ""

@@ -1,0 +1,120 @@
+{
+  "brand": "Handyman Kanata",
+  "ownerName": "",
+  "phone": "",
+  "email": "",
+  "portrait": "",
+  "googleProfileUrl": "",
+  "googleReviewUrl": "",
+  "hero": {
+    "eyebrow": "Your Home Deserves the Best.",
+    "title": "Small Jobs.",
+    "titleAccent": "Exceptional Workmanship.",
+    "text": "Professional home repairs, installations and maintenance. Personalized service with exceptional attention to detail.",
+    "serving": "Proudly serving Kanata, Stittsville, Carp, Ottawa and surrounding areas.",
+    "photo": "/images/hero.webp"
+  },
+  "trust": [
+    {
+      "title": "15+ years",
+      "text": "of hands-on trade experience"
+    },
+    {
+      "title": "Owner-operated",
+      "text": "you deal with the person doing the work"
+    },
+    {
+      "title": "Estimate first",
+      "text": "we agree on the job before it starts"
+    },
+    {
+      "title": "Left clean",
+      "text": "your home treated with respect"
+    }
+  ],
+  "about": {
+    "headline": "One Trusted Professional. Everything on Your To-Do List.",
+    "paragraphs": [
+      "I’ve spent more than 15 years working with my hands in other people’s homes, and the most important thing I’ve learned is that a small job is never small to the person living with it.",
+      "When you message me, you get me. I look at the photos, I give you the estimate, I show up, and I do the work. No call centre, no rotating crew, no stranger sent in my place.",
+      "I bring professional tools, I protect your floors and furniture, and I clean up before I leave. If something turns out to be a job for a licensed specialist, I’ll tell you so."
+    ],
+    "values": [
+      "Punctual",
+      "Clean work",
+      "Attention to detail",
+      "Professional tools",
+      "Direct communication",
+      "Respect for your privacy"
+    ]
+  },
+  "steps": [
+    {
+      "title": "Tell Me What You Need",
+      "text": "Describe the task and attach photos if helpful. It takes about a minute."
+    },
+    {
+      "title": "Get an Estimate",
+      "text": "Receive a preliminary estimate and agree on a day and time for the visit."
+    },
+    {
+      "title": "Consider It Done",
+      "text": "I arrive prepared, complete the agreed work and leave your home tidy."
+    }
+  ],
+  "todo": {
+    "headline": "Your To-Do List. Taken Care Of.",
+    "text": "Small jobs are better together. Tick what has been waiting, add your own, and send it as one request for a single visit.",
+    "suggestions": [
+      "Mount the TV",
+      "Hang pictures or a mirror",
+      "Assemble furniture",
+      "Patch a hole in the wall",
+      "Fix a sticking door",
+      "Re-caulk the tub",
+      "Tighten a cabinet door",
+      "Put up shelves",
+      "Hang curtain rods",
+      "Fix the fence gate",
+      "Clean the dryer vent",
+      "Haul away old furniture"
+    ]
+  },
+  "areas": [
+    "Ottawa",
+    "Kanata",
+    "Kanata Lakes",
+    "Morgan’s Grant",
+    "Stittsville",
+    "Carp",
+    "Dunrobin",
+    "West Ottawa",
+    "Nepean"
+  ],
+  "faq": [
+    {
+      "q": "Is my job too small?",
+      "a": "Probably not. Small jobs are what this service is built around. If it is one quick thing, send it anyway, or add a few more items so we can get more out of a single visit."
+    },
+    {
+      "q": "How do I get an estimate?",
+      "a": "Send the request form with a short description and, if you can, a couple of photos. I’ll come back with a preliminary estimate. If the job needs to be seen first, I’ll say so."
+    },
+    {
+      "q": "Does sending the form book an appointment?",
+      "a": "No. The form is a service request. Your appointment is confirmed only after we have spoken and agreed on the work, the date and the time."
+    },
+    {
+      "q": "Do I need to buy the materials?",
+      "a": "Either works. You can have the parts or fixtures ready, or we can agree that I pick up what is needed. We settle that as part of the estimate."
+    },
+    {
+      "q": "Do you do electrical, plumbing or gas work?",
+      "a": "Work that legally requires a licence or a permit needs a licensed specialist. If your request falls into that category I’ll tell you up front."
+    },
+    {
+      "q": "What if I don’t know what the job is called?",
+      "a": "You don’t need to. Take a photo and describe the problem in your own words: “this door scrapes the floor” is a perfectly good request."
+    }
+  ]
+}

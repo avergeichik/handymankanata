@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "fix",
+      "label": "Fix it",
+      "text": "Repair, adjust and resolve household problems",
+      "icon": "handyman"
+    },
+    {
+      "id": "mount",
+      "label": "Mount it",
+      "text": "Hang, attach and install",
+      "icon": "construction"
+    },
+    {
+      "id": "assemble",
+      "label": "Assemble it",
+      "text": "Assemble furniture and household structures",
+      "icon": "chair"
+    },
+    {
+      "id": "move",
+      "label": "Move it",
+      "text": "Move, collect and deliver items",
+      "icon": "local_shipping"
+    },
+    {
+      "id": "remove",
+      "label": "Remove it",
+      "text": "Dismantle, remove and haul away",
+      "icon": "delete"
+    },
+    {
+      "id": "maintain",
+      "label": "Maintain it",
+      "text": "Maintain the home and property",
+      "icon": "home_repair_service"
+    }
+  ]
+}

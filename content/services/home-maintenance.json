@@ -1,0 +1,25 @@
+{
+  "published": true,
+  "order": 8,
+  "title": "General Home Maintenance",
+  "actions": [
+    "maintain"
+  ],
+  "short": "Seasonal checks, filters, vents and the rest of your household to-do list.",
+  "intro": "A house runs better when someone keeps an eye on it. I work through seasonal checklists, rental turnovers and long to-do lists, ideally several items in one visit.",
+  "seoTitle": "Home Maintenance Services in Kanata and Ottawa",
+  "seoDescription": "Seasonal home maintenance, dryer vent cleaning, filter replacement, garage organization and rental property upkeep in Kanata, Stittsville, Carp and Ottawa.",
+  "photo": "/images/home-maintenance.webp",
+  "tasks": [
+    "Seasonal home maintenance",
+    "Home maintenance checklists",
+    "Dryer vent cleaning",
+    "Filter replacement",
+    "Minor household adjustments",
+    "Garage organization",
+    "Storage solutions",
+    "Preventive maintenance",
+    "Rental property maintenance",
+    "Completion of household to-do lists"
+  ]
+}

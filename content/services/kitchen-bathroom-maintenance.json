@@ -1,0 +1,26 @@
+{
+  "published": true,
+  "order": 5,
+  "title": "Kitchen & Bathroom Maintenance",
+  "actions": [
+    "fix",
+    "maintain"
+  ],
+  "short": "Fresh silicone, repaired grout, aligned cabinets and new hardware.",
+  "intro": "The two hardest-working rooms in the house show wear first. Small, well-finished repairs make them feel new again without the cost or disruption of a renovation.",
+  "seoTitle": "Kitchen & Bathroom Small Repairs in Kanata and Ottawa",
+  "seoDescription": "Bathtub and shower caulking, grout repair, cabinet adjustments, drawer repairs and hardware replacement by an independent handyman in Kanata and Ottawa.",
+  "photo": "/images/kitchen-bathroom-maintenance.webp",
+  "tasks": [
+    "Kitchen cabinet adjustments",
+    "Cabinet hardware replacement",
+    "Drawer repairs",
+    "Bathroom silicone replacement",
+    "Bathtub and shower caulking",
+    "Grout repairs",
+    "Bathroom accessories",
+    "Kitchen shelving",
+    "Minor cosmetic repairs",
+    "General maintenance"
+  ]
+}

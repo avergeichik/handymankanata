@@ -1,0 +1,26 @@
+{
+  "published": true,
+  "order": 1,
+  "title": "Interior Home Repairs",
+  "actions": [
+    "fix"
+  ],
+  "short": "Drywall patches, trim, touch-ups and the little things you walk past every day.",
+  "intro": "A dent in the hallway, a baseboard that pulled away, a stair that creaks. None of it is urgent, all of it is noticeable. I repair it so you stop noticing.",
+  "seoTitle": "Drywall Repair & Small Home Repairs in Kanata and Ottawa",
+  "seoDescription": "Drywall patching, trim and baseboard repair, touch-up painting, caulking and other small interior repairs in Kanata, Stittsville, Carp and Ottawa.",
+  "photo": "/images/interior-home-repairs.webp",
+  "tasks": [
+    "General household fixes",
+    "Small drywall repairs and wall patching",
+    "Minor ceiling repairs",
+    "Baseboards, trim and moulding repairs",
+    "Minor painting and touch-ups",
+    "Cabinet repairs",
+    "Localized flooring repairs",
+    "Stair repairs",
+    "Loose fixtures and fittings",
+    "Minor tile repairs",
+    "Caulking and sealing"
+  ]
+}

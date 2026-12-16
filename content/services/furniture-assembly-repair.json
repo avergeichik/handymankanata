@@ -1,0 +1,24 @@
+{
+  "published": true,
+  "order": 3,
+  "title": "Furniture Assembly & Repair",
+  "actions": [
+    "assemble",
+    "fix"
+  ],
+  "short": "IKEA and flat-pack assembly, wobbly joints, sticking drawers, tired hinges.",
+  "intro": "Leave the boxes where they landed. I assemble, adjust and place the furniture, and I can fix the pieces you already own and would rather not replace.",
+  "seoTitle": "IKEA Assembly & Furniture Repair in Kanata and Ottawa",
+  "seoDescription": "IKEA and flat-pack furniture assembly, furniture repair, drawer and hinge fixes, disassembly and garage shelving in Kanata, Stittsville, Carp and Ottawa.",
+  "photo": "/images/furniture-assembly-repair.webp",
+  "tasks": [
+    "IKEA furniture assembly",
+    "Beds, wardrobes, desks, cabinets and office furniture",
+    "Furniture repairs and adjustments",
+    "Cabinet hinge replacement",
+    "Drawer repairs",
+    "Furniture disassembly",
+    "Garage shelving",
+    "Outdoor furniture assembly"
+  ]
+}

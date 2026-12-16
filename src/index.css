@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Material 3 colour roles, built on the palette from the spec:
+   warm white #F7F6F2, graphite #262A28, deep green #344E41,
+   sand #D8C8B4, bronze #A68A64. Bronze (--md-accent) is decorative only;
+   bronze-coloured text uses --md-tertiary, which has enough contrast. */
+:root {
+  color-scheme: light;
+  --md-primary: 52 78 65;
+  --md-on-primary: 255 255 255;
+  --md-primary-container: 213 228 216;
+  --md-on-primary-container: 25 48 37;
+  --md-secondary-container: 232 220 204;
+  --md-on-secondary-container: 58 47 33;
+  --md-tertiary: 111 87 52;
+  --md-accent: 166 138 100;
+  --md-surface: 247 246 242;
+  --md-surface-low: 255 254 251;
+  --md-surface-container: 239 236 228;
+  --md-surface-high: 230 225 214;
+  --md-on-surface: 38 42 40;
+  --md-on-surface-variant: 78 84 79;
+  --md-outline: 112 118 111;
+  --md-outline-variant: 216 212 201;
+  --md-inverse-surface: 38 49 42;
+  --md-inverse-on-surface: 242 241 235;
+  --md-error: 166 50 40;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --md-primary: 171 207 182;
+  --md-on-primary: 22 53 37;
+  --md-primary-container: 45 70 56;
+  --md-on-primary-container: 205 231 212;
+  --md-secondary-container: 72 61 45;
+  --md-on-secondary-container: 236 222 201;
+  --md-tertiary: 218 190 149;
+  --md-accent: 166 138 100;
+  --md-surface: 17 20 18;
+  --md-surface-low: 26 30 27;
+  --md-surface-container: 31 36 32;
+  --md-surface-high: 43 49 44;
+  --md-on-surface: 228 227 220;
+  --md-on-surface-variant: 193 198 190;
+  --md-outline: 141 148 139;
+  --md-outline-variant: 61 68 61;
+  --md-inverse-surface: 36 48 40;
+  --md-inverse-on-surface: 234 233 226;
+  --md-error: 255 180 170;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-surface font-sans text-on-surface antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--md-primary));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-tertiary;
+  }
+  .h-section {
+    @apply text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-on-surface-variant;
+  }
+
+  /* M3 buttons: full-round, with a state layer on hover and press */
+  .btn {
+    @apply relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-[15px] font-medium transition-[box-shadow,border-radius,transform] duration-300 ease-emphasized;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn:hover::after { opacity: 0.08; }
+  .btn:active { border-radius: 1rem; }
+  .btn:active::after { opacity: 0.14; }
+  .btn:disabled { @apply cursor-not-allowed opacity-50; }
+  .btn-filled {
+    @apply bg-primary text-on-primary hover:shadow-md;
+  }
+  .btn-tonal {
+    @apply bg-secondary-container text-on-secondary-container;
+  }
+  .btn-outlined {
+    @apply border border-outline/50 text-primary;
+  }
+  .btn-sm {
+    @apply min-h-10 px-5 text-sm;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-11 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/10;
+  }
+
+  .card {
+    @apply rounded-[28px] bg-surface-low ring-1 ring-outline-variant/60;
+  }
+  .card-link {
+    @apply transition-[transform,box-shadow,border-radius] duration-500 ease-emphasized hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10;
+  }
+
+  /* M3 filter chip */
+  .chip {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-xl border border-outline-variant px-4 text-sm font-medium text-on-surface-variant transition-all duration-300 ease-emphasized hover:bg-on-surface/5;
+  }
+  .chip[aria-pressed='true'] {
+    @apply rounded-full border-transparent bg-secondary-container text-on-secondary-container;
+  }
+
+  /* M3 outlined text field with a floating label */
+  .field {
+    @apply relative;
+  }
+  .field > :is(input, textarea, select) {
+    @apply block w-full rounded-xl border border-outline/60 bg-transparent px-4 text-base text-on-surface outline-none transition-[border-color,box-shadow];
+  }
+  .field > :is(input, select) { @apply h-14; }
+  .field > textarea { @apply min-h-36 resize-y py-4; }
+  .field > select option { @apply bg-surface-low text-on-surface; }
+  .field > :is(input, textarea, select):focus {
+    @apply border-primary;
+    box-shadow: inset 0 0 0 1px rgb(var(--md-primary));
+  }
+  .field > label {
+    @apply pointer-events-none absolute left-3 top-0 -translate-y-1/2 rounded bg-surface-low px-1 text-xs text-on-surface-variant transition-all duration-200;
+  }
+  .field > :is(input:not([type='date']), textarea):placeholder-shown:not(:focus) + label {
+    @apply top-7 text-base;
+  }
+  .field > :is(input, textarea):focus + label {
+    @apply text-primary;
+  }
+}
+
+/* Reveal on scroll. Only hides anything when JS is running. */
+.js .reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.8s cubic-bezier(0.2, 0, 0, 1), translate 0.8s cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  translate: none;
+}
+
+.marquee {
+  animation: marquee 50s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes float {
+  50% { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; translate: none; transition: none; }
+  .marquee, .float { animation: none; }
+  @view-transition { navigation: none; }
+}
