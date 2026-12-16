@@ -2,7 +2,7 @@ import { useState } from 'react'
 import BookingForm from '../components/BookingForm'
 import Work from '../components/Work'
 import { Icon, SectionHead } from '../components/ui'
-import { actions, areaPages, asset, href, reviews, services, site, smsHref, telHref } from '../content'
+import { actions, areaPages, asset, href, reviews, services, showReviews, showWork, site, smsHref, telHref } from '../content'
 
 function Hero() {
   const h = site.hero
@@ -220,11 +220,12 @@ function TodoList({ onSend }) {
 }
 
 function Reviews() {
+  if (!showReviews) return null
   return (
-    <section id="reviews" className="section !pt-0">
+    <section id="reviews" className={`section ${showWork ? '!pt-0' : ''}`}>
       <div className="container-x">
         <SectionHead eyebrow="Reviews" title="In my clients’ words." />
-        {reviews.length ? (
+        {reviews.length > 0 && (
           <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r) => (
               <li key={r.name + r.text} className="reveal card flex flex-col p-7">
@@ -239,18 +240,6 @@ function Reviews() {
               </li>
             ))}
           </ul>
-        ) : (
-          <div className="reveal card mt-12 flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
-            <span className="flex size-16 items-center justify-center rounded-3xl bg-secondary-container text-on-secondary-container">
-              <Icon name="reviews" className="size-8" />
-            </span>
-            <div>
-              <h3 className="text-2xl font-medium">No borrowed praise.</h3>
-              <p className="mt-2 max-w-xl text-on-surface-variant">
-                Only genuine, verifiable Google reviews will appear here, as clients leave them.
-              </p>
-            </div>
-          </div>
         )}
         {(site.googleReviewUrl || site.googleProfileUrl) && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -363,6 +352,7 @@ export default function Home() {
       <TodoList onSend={sendList} />
       <Work />
       <Reviews />
+      {!showWork && !showReviews && <div className="h-20 sm:h-28" />}
       <Areas />
       <Faq />
       <Contact message={message} setMessage={setMessage} />

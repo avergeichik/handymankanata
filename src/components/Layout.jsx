@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { areaPages, href, services, site, smsHref, telHref } from '../content'
+import { areaPages, href, services, showReviews, showWork, site, smsHref, telHref } from '../content'
 import { Icon, Logo } from './ui'
 
 const nav = [
   ['Home', '/'],
   ['Services', '/services/'],
   ['About Me', '/#about'],
-  ['Our Work', '/#work'],
-  ['Reviews', '/#reviews'],
+  ...(showWork ? [['Our Work', '/#work']] : []),
+  ...(showReviews ? [['Reviews', '/#reviews']] : []),
   ['Service Areas', '/areas/'],
   ['Contact', '/#contact'],
 ]

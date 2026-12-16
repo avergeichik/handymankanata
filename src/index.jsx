@@ -4,7 +4,7 @@ import '@fontsource-variable/fraunces/wght-italic.css'
 import './index.css'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App, { route } from './App'
-import { BASE, ORIGIN } from './content'
+import { BASE, ORIGIN, site } from './content'
 import { initAnalytics } from './analytics'
 
 if (typeof window !== 'undefined') {
@@ -22,6 +22,8 @@ export async function prerender({ url }) {
   const { renderToString } = await import('react-dom/server')
   const r = route(url)
   const canonical = ORIGIN + r.path
+  // Link previews get a JPEG made by scripts/postbuild.mjs: not every messenger shows WebP.
+  const preview = (r.image || site.hero.photo).split('/').pop().replace(/\.\w+$/, '')
   const meta = (props) => ({ type: 'meta', props })
   const elements = [
     meta({ name: 'description', content: r.description }),
@@ -29,7 +31,9 @@ export async function prerender({ url }) {
     meta({ property: 'og:title', content: r.title }),
     meta({ property: 'og:description', content: r.description }),
     meta({ property: 'og:url', content: canonical }),
-    meta({ property: 'og:image', content: ORIGIN + (r.image || '/images/hero.webp') }),
+    meta({ property: 'og:image', content: `${ORIGIN}/og/${preview}.jpg` }),
+    meta({ property: 'og:image:width', content: '1200' }),
+    meta({ property: 'og:image:height', content: '630' }),
     meta({ name: 'twitter:card', content: 'summary_large_image' }),
   ]
   // Keep the 404 page and the github.io preview out of search results.

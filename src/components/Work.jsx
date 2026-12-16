@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { asset, projects, site } from '../content'
+import { asset, projects, showWork } from '../content'
 import { Icon, SectionHead } from './ui'
 
 function Compare({ before, after, title }) {
@@ -45,24 +45,12 @@ export default function Work() {
   const [open, setOpen] = useState(null)
   const categories = ['All', ...new Set(projects.map((p) => p.category).filter(Boolean))]
   const shown = category === 'All' ? projects : projects.filter((p) => p.category === category)
+  if (!showWork) return null
 
   return (
     <section id="work" className="section">
       <div className="container-x">
-        <SectionHead eyebrow="Our work" title="The proof is in the details." text={projects.length ? 'Real jobs, photographed on site.' : null} />
-        {projects.length === 0 ? (
-          <div className="reveal card mt-12 flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
-            <span className="flex size-16 items-center justify-center rounded-3xl bg-primary-container text-on-primary-container">
-              <Icon name="photo_camera" className="size-8" />
-            </span>
-            <div>
-              <h3 className="text-2xl font-medium">Project photos are on their way.</h3>
-              <p className="mt-2 max-w-xl text-on-surface-variant">
-                I only show my own work here — real homes, real before and afters. New projects are added as they are finished.
-              </p>
-            </div>
-          </div>
-        ) : (
+        <SectionHead eyebrow="Our work" title="The proof is in the details." text="Real jobs, photographed on site." />
           <>
             {categories.length > 2 && (
               <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
@@ -91,7 +79,6 @@ export default function Work() {
               ))}
             </div>
           </>
-        )}
       </div>
       <Lightbox image={open} onClose={() => setOpen(null)} />
     </section>
