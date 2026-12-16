@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { track } from '../analytics'
-import { href, services, site, smsHref, telHref } from '../content'
+import { href, servicePages, services, site, smsHref, telHref } from '../content'
 import { Icon } from './ui'
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
@@ -70,7 +70,8 @@ export default function BookingForm({ message, setMessage }) {
     const d = new Date()
     setToday(new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10))
     const slug = new URLSearchParams(location.search).get('service')
-    const match = services.find((s) => s.slug === slug)
+    const page = servicePages.find((s) => s.slug === slug)
+    const match = services.find((s) => s.slug === (page?.parent || slug))
     if (match) setForm((f) => ({ ...f, service: match.title }))
   }, [])
 

@@ -9,7 +9,11 @@ const load = (files) =>
     .filter((item) => item.published !== false)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
 
-export const services = load(import.meta.glob('../content/services/*.json', { eager: true, import: 'default' }))
+// Every service page. A page with a `parent` is a sub-page of that category:
+// it is linked from the category and the footer, but is not a category itself.
+export const servicePages = load(import.meta.glob('../content/services/*.json', { eager: true, import: 'default' }))
+export const services = servicePages.filter((s) => !s.parent)
+export const subServices = servicePages.filter((s) => s.parent)
 export const areaPages = load(import.meta.glob('../content/areas/*.json', { eager: true, import: 'default' }))
 export const actions = actionsFile.items
 export const projects = projectsFile.items ?? []

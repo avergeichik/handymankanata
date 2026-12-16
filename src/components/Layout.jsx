@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { areaPages, href, services, showReviews, showWork, site, smsHref, telHref } from '../content'
+import { areaPages, href, services, showReviews, subServices, showWork, site, smsHref, telHref } from '../content'
 import { Icon, Logo } from './ui'
 
 const nav = [
@@ -94,7 +94,7 @@ function Footer() {
         <div>
           <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-accent">Services</h3>
           <ul className="mt-5 grid gap-2.5 text-sm">
-            {services.map((s) => (
+            {[...services, ...subServices].map((s) => (
               <li key={s.slug}><a className={link} href={href(`/services/${s.slug}/`)}>{s.title}</a></li>
             ))}
           </ul>
