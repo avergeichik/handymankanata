@@ -51,7 +51,7 @@ export function route(rawPath) {
     }
   }
   if (path === '/privacy/') {
-    return { path, page: <Privacy />, title: `Privacy policy | ${site.brand}`, description: `How ${site.brand} handles the information you send through this website.`, ld: [] }
+    return { path, page: <Privacy />, title: `Privacy policy | ${site.brand}`, description: `How ${site.brand} handles the information you send through this website.`, ld: [], noindex: true }
   }
 
   const service = section === 'services' && servicePages.find((s) => s.slug === slug)

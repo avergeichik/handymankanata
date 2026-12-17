@@ -37,7 +37,7 @@ export async function prerender({ url }) {
     meta({ name: 'twitter:card', content: 'summary_large_image' }),
   ]
   // Keep the 404 page and the github.io preview out of search results.
-  if (r.notFound || BASE !== '/') elements.push(meta({ name: 'robots', content: 'noindex' }))
+  if (r.notFound || r.noindex || BASE !== '/') elements.push(meta({ name: 'robots', content: 'noindex' }))
   if (!r.notFound) elements.push({ type: 'link', props: { rel: 'canonical', href: canonical } })
   if (r.ld.length) {
     elements.push({

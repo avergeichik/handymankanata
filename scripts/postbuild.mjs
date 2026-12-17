@@ -16,6 +16,7 @@ const files = readdirSync(dist, { recursive: true }).map(String)
 const urls = files
   .filter((f) => f.endsWith('index.html'))
   .map((f) => '/' + f.replace(/\\/g, '/').replace(/index\.html$/, ''))
+  .filter((u) => u !== '/privacy/') // noindex, so it does not belong in the sitemap
   .sort()
 writeFileSync(
   join(dist, 'sitemap.xml'),
