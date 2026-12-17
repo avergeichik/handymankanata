@@ -3,7 +3,7 @@ import Home from './pages/Home'
 import { AreaPage, AreasIndex } from './pages/Areas'
 import { NotFound, Privacy } from './pages/Other'
 import { ServicePage, ServicesIndex } from './pages/Services'
-import { ORIGIN, areaPages, services, site } from './content'
+import { ORIGIN, areaPages, servicePages, site } from './content'
 
 const business = {
   '@type': 'HomeAndConstructionBusiness',
@@ -54,14 +54,20 @@ export function route(rawPath) {
     return { path, page: <Privacy />, title: `Privacy policy | ${site.brand}`, description: `How ${site.brand} handles the information you send through this website.`, ld: [] }
   }
 
-  const service = section === 'services' && services.find((s) => s.slug === slug)
+  const service = section === 'services' && servicePages.find((s) => s.slug === slug)
   if (service && path === `/services/${slug}/`) {
     return {
       path, page: <ServicePage service={service} />,
       title: `${service.seoTitle || service.title} | ${site.brand}`,
       description: service.seoDescription || service.short,
       image: service.photo,
-      ld: [{ '@type': 'Service', name: service.title, description: service.intro, serviceType: service.title, provider: business }],
+      ld: [
+        { '@type': 'Service', name: service.title, description: service.intro, serviceType: service.title, provider: business },
+        ...(service.faq?.length ? [{
+          '@type': 'FAQPage',
+          mainEntity: service.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        }] : []),
+      ],
     }
   }
   const area = section === 'areas' && areaPages.find((a) => a.slug === slug)

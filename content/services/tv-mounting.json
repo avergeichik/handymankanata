@@ -1,0 +1,42 @@
+{
+  "published": true,
+  "parent": "mounting-installation",
+  "order": 20,
+  "title": "TV Wall Mounting",
+  "actions": [
+    "mount"
+  ],
+  "short": "Your TV on the wall: level, secure and at the height that suits the room.",
+  "intro": "A TV is heavy, expensive and something you will look at every day. I find what is behind the wall first, agree on the height with you sitting on your own sofa, and leave it level, solid and tidy.",
+  "photo": "/images/tv-mounting.webp",
+  "tasks": [
+    "Fixed and tilting wall mounts",
+    "Full-motion swing arm mounts",
+    "Choosing the height and position with you",
+    "Finding studs and using fasteners suited to the wall",
+    "Tidy cable routing with surface covers",
+    "Shelves for a console or streaming box",
+    "Replacing an old mount",
+    "Taking a TV down and remounting it elsewhere"
+  ],
+  "faq": [
+    {
+      "q": "Do I need to buy the mount first?",
+      "a": "Either way works. If you already have one, send a photo of the box. If not, tell me the TV model and we will agree on a mount as part of the estimate."
+    },
+    {
+      "q": "Can you hide the cables inside the wall?",
+      "a": "I can route them neatly along the wall with paintable covers. A new outlet or any electrical work behind the wall is a job for a licensed electrician."
+    },
+    {
+      "q": "Can the TV go above the fireplace?",
+      "a": "Sometimes. It depends on the wall, the mantel and how much heat reaches that spot. Send a photo and the fireplace type and I will tell you honestly."
+    },
+    {
+      "q": "What should I send for an estimate?",
+      "a": "The screen size, a photo of the wall from a few steps back, and what the wall is made of if you know."
+    }
+  ],
+  "seoTitle": "TV Wall Mounting in Kanata, Stittsville and Ottawa",
+  "seoDescription": "TV wall mounting in Kanata and West Ottawa by an independent handyman: fixed, tilting and full-motion mounts, level installation and tidy cables."
+}

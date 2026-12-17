@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon, SectionHead } from '../components/ui'
-import { actions, asset, href, services, site } from '../content'
+import { actions, asset, href, services, site, subServices } from '../content'
 
 function Cta() {
   return (
@@ -70,13 +70,21 @@ export function ServicesIndex() {
 }
 
 export function ServicePage({ service: s }) {
-  const others = services.filter((x) => x.slug !== s.slug).slice(0, 8)
+  const parent = services.find((x) => x.slug === s.parent)
+  const children = subServices.filter((x) => x.parent === s.slug)
+  const others = services.filter((x) => x.slug !== s.slug && x.slug !== s.parent).slice(0, 8)
   return (
     <>
       <section className="container-x pb-20 pt-12 sm:pt-16">
         <nav aria-label="Breadcrumb" className="text-sm text-on-surface-variant">
           <a className="hover:underline" href={href('/')}>Home</a> <span aria-hidden="true">/</span>{' '}
           <a className="hover:underline" href={href('/services/')}>Services</a>
+          {parent && (
+            <>
+              {' '}<span aria-hidden="true">/</span>{' '}
+              <a className="hover:underline" href={href(`/services/${parent.slug}/`)}>{parent.title}</a>
+            </>
+          )}
         </nav>
         <div className="mt-6 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -106,6 +114,47 @@ export function ServicePage({ service: s }) {
           </ul>
         </div>
       </section>
+
+      {s.faq?.length > 0 && (
+        <section className="section !pb-0">
+          <div className="container-x max-w-3xl">
+            <h2 className="h-section reveal">Good to know</h2>
+            <div className="mt-10 grid gap-3">
+              {s.faq.map((f) => (
+                <details key={f.q} className="group card overflow-hidden open:bg-surface-container">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-medium [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <Icon name="add" className="size-6 text-primary transition-transform duration-300 ease-emphasized group-open:rotate-45" />
+                  </summary>
+                  <p className="px-6 pb-6 leading-relaxed text-on-surface-variant">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {children.length > 0 && (
+        <section className="section !pb-0">
+          <div className="container-x">
+            <h2 className="text-3xl font-medium">Often requested</h2>
+            <ul className="mt-7 grid gap-5 sm:grid-cols-2">
+              {children.map((c) => (
+                <li key={c.slug}>
+                  <a href={href(`/services/${c.slug}/`)} className="card card-link group flex h-full items-center gap-5 p-3">
+                    <img src={asset(c.photo)} alt="" loading="lazy" className="size-28 shrink-0 rounded-3xl object-cover" />
+                    <span className="flex-1">
+                      <span className="block font-display text-2xl font-medium">{c.title}</span>
+                      <span className="mt-1 block text-sm text-on-surface-variant">{c.short}</span>
+                    </span>
+                    <Icon name="arrow_forward" className="mr-3 size-6 text-primary transition-transform duration-500 ease-emphasized group-hover:translate-x-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <div className="container-x">

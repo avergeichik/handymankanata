@@ -1,0 +1,42 @@
+{
+  "published": true,
+  "parent": "furniture-assembly-repair",
+  "order": 21,
+  "title": "IKEA Furniture Assembly",
+  "actions": [
+    "assemble"
+  ],
+  "short": "PAX, MALM, BILLY, KALLAX and the rest, assembled, levelled and anchored.",
+  "intro": "You picked it out, you got it home, and now there are forty boards and a bag of dowels on the floor. I assemble it properly, level it, anchor what should be anchored and take care of your floors while I do it.",
+  "photo": "/images/ikea-assembly.webp",
+  "tasks": [
+    "PAX wardrobes and closet systems",
+    "MALM and HEMNES dressers",
+    "BILLY bookcases and KALLAX shelving",
+    "Beds, including storage and bunk beds",
+    "Desks and home office setups",
+    "Dining tables and chairs",
+    "Anchoring tall furniture to the wall",
+    "Disassembly and reassembly for a move"
+  ],
+  "faq": [
+    {
+      "q": "Do you assemble furniture bought second-hand?",
+      "a": "Yes. Send photos of the parts before I come, so we can check that nothing important is missing."
+    },
+    {
+      "q": "Will you anchor the furniture to the wall?",
+      "a": "Tall dressers, bookcases and wardrobes can tip over, especially with children in the house. I recommend anchoring them and do it as part of the assembly, unless you prefer otherwise."
+    },
+    {
+      "q": "What should I send for an estimate?",
+      "a": "The product names or links, or just a photo of the boxes, and how many pieces there are."
+    },
+    {
+      "q": "Are you affiliated with IKEA?",
+      "a": "No. This is an independent service. IKEA and its product names are trademarks of Inter IKEA Systems B.V."
+    }
+  ],
+  "seoTitle": "IKEA Furniture Assembly in Kanata, Stittsville and Ottawa",
+  "seoDescription": "IKEA assembly in Kanata and West Ottawa: PAX wardrobes, MALM dressers, BILLY, KALLAX, beds and desks, levelled and anchored to the wall."
+}
